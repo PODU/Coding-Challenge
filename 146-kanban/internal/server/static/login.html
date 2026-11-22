@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Kanban</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/login.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand brand-lg"><span class="brand-mark" aria-hidden="true"></span>Kanban</div>
+    <p class="auth-lede">Boards, columns and cards for you and your team.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-signin" aria-selected="true">Sign in</button>
+      <button type="button" role="tab" id="tab-signup" aria-selected="false">Create account</button>
+    </div>
+
+    <form id="auth-form" novalidate>
+      <label>Username
+        <input name="username" autocomplete="username" required minlength="3" maxlength="32"
+               pattern="[A-Za-z0-9_.\-]+" autofocus>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+      </label>
+      <p class="hint" id="pw-hint" hidden>At least 8 characters.</p>
+      <p class="form-error" id="auth-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="auth-submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>
