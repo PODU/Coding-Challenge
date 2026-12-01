@@ -150,3 +150,4 @@ Each folder is a self-contained project with its own README.
 | 145 | [145-disk-analyser](145-disk-analyser/) | Go | Scans a directory tree and draws it as a treemap to find space hogs. |
 | 146 | [146-kanban](146-kanban/) | Go | Multi-user Kanban boards with labels, due dates, filters and team permissions. |
 | 147 | [147-spaced-repetition](147-spaced-repetition/) | Go | Flashcard trainer with SM-2 scheduling, tags, stats and CSV/JSON import/export. |
+| 148 | [148-developer-signal](148-developer-signal/) | TypeScript | Trigger.dev pipeline that collects HN, GitHub releases and RSS, groups stories, summarises them with Claude and ranks a daily digest. |

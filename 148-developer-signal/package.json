@@ -1,0 +1,30 @@
+{
+  "name": "developer-signal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coding Challenge #148 - a curated developer news feed built on Trigger.dev",
+  "scripts": {
+    "dev": "trigger dev",
+    "deploy": "trigger deploy",
+    "signal": "node --disable-warning=ExperimentalWarning --import tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --import tsx --test test/*.test.ts",
+    "flaky-server": "tsx scripts/flaky-server.ts"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@trigger.dev/sdk": "^4.8.10",
+    "fast-xml-parser": "^5.12.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "trigger.dev": "^4.8.10",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
