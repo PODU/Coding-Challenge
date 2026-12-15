@@ -151,3 +151,4 @@ Each folder is a self-contained project with its own README.
 | 146 | [146-kanban](146-kanban/) | Go | Multi-user Kanban boards with labels, due dates, filters and team permissions. |
 | 147 | [147-spaced-repetition](147-spaced-repetition/) | Go | Flashcard trainer with SM-2 scheduling, tags, stats and CSV/JSON import/export. |
 | 148 | [148-developer-signal](148-developer-signal/) | TypeScript | Trigger.dev pipeline that collects HN, GitHub releases and RSS, groups stories, summarises them with Claude and ranks a daily digest. |
+| 149 | [149-blake3](149-blake3/) | Go | From-scratch BLAKE3 hash with a b3sum-compatible CLI: keyed, derive-key, extended output, parallel hashing. |
