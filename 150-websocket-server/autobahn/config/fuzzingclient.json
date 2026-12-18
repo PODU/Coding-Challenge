@@ -1,0 +1,7 @@
+{
+  "outdir": "./reports/servers",
+  "servers": [{ "agent": "ccws", "url": "ws://host.docker.internal:9001" }],
+  "cases": ["1.*", "2.*", "3.*", "4.*", "5.*", "6.*", "7.*", "10.*"],
+  "exclude-cases": [],
+  "exclude-agent-cases": {}
+}

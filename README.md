@@ -152,3 +152,4 @@ Each folder is a self-contained project with its own README.
 | 147 | [147-spaced-repetition](147-spaced-repetition/) | Go | Flashcard trainer with SM-2 scheduling, tags, stats and CSV/JSON import/export. |
 | 148 | [148-developer-signal](148-developer-signal/) | TypeScript | Trigger.dev pipeline that collects HN, GitHub releases and RSS, groups stories, summarises them with Claude and ranks a daily digest. |
 | 149 | [149-blake3](149-blake3/) | Go | From-scratch BLAKE3 hash with a b3sum-compatible CLI: keyed, derive-key, extended output, parallel hashing. |
+| 150 | [150-websocket-server](150-websocket-server/) | Go | RFC 6455 WebSocket server from scratch: echo and chat modes, fragmentation, UTF-8 validation, close codes, keepalive, size limits. |

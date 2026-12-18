@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ccws chat</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f6f4; --panel: #fff; --ink: #1c1c1c; --muted: #6b6b6b; --line: #ddd; --me: #2a6df4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #151515; --panel: #1f1f1f; --ink: #eee; --muted: #999; --line: #333; --me: #6f9bff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; height: 100vh; }
+  header { padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0 auto 0 0; }
+  #status { font-size: 13px; color: var(--muted); }
+  #status.on::before { content: "● "; color: #2a9d55; }
+  #status.off::before { content: "● "; color: #c0392b; }
+  #log { flex: 1; overflow-y: auto; padding: 12px 16px; margin: 0; list-style: none; }
+  #log li { padding: 4px 0; word-wrap: break-word; }
+  #log li.me { color: var(--me); }
+  #log li.sys { color: var(--muted); font-style: italic; font-size: 13px; }
+  form { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--panel); }
+  input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  #msg { flex: 1; min-width: 0; }
+  #name { width: 120px; }
+  button { font: inherit; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--me); color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ccws chat</h1>
+  <input id="name" placeholder="your name" aria-label="Your name">
+  <span id="status" class="off">connecting…</span>
+</header>
+<ul id="log"></ul>
+<form id="form">
+  <input id="msg" placeholder="Type a message" autocomplete="off" aria-label="Message">
+  <button>Send</button>
+</form>
+<script>
+  // Served by ccws at /chat it connects back to the same host; opened as a
+  // file it falls back to localhost:9001. ?ws=ws://host:port/ overrides both.
+  const params = new URLSearchParams(location.search);
+  const url = params.get("ws") || (location.host ? `ws://${location.host}/` : "ws://localhost:9001/");
+  const log = document.getElementById("log");
+  const status = document.getElementById("status");
+  const name = document.getElementById("name");
+  const msg = document.getElementById("msg");
+  let sock, retry = 500;
+
+  try { name.value = localStorage.getItem("ccws-name") || ""; } catch {}
+  name.addEventListener("change", () => { try { localStorage.setItem("ccws-name", name.value); } catch {} });
+
+  function add(text, cls) {
+    const li = document.createElement("li");
+    li.textContent = text;
+    if (cls) li.className = cls;
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+    log.appendChild(li);
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }
+
+  function connect() {
+    sock = new WebSocket(url);
+    sock.onopen = () => { status.textContent = "connected to " + url; status.className = "on"; retry = 500; };
+    sock.onmessage = async (e) => add(typeof e.data === "string" ? e.data : `[binary, ${(await e.data.arrayBuffer()).byteLength} bytes]`);
+    sock.onclose = (e) => {
+      status.textContent = "disconnected"; status.className = "off";
+      add(`disconnected (code ${e.code}${e.reason ? ", " + e.reason : ""}), retrying…`, "sys");
+      setTimeout(connect, retry);
+      retry = Math.min(retry * 2, 10000);
+    };
+  }
+
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = msg.value.trim();
+    if (!text || !sock || sock.readyState !== WebSocket.OPEN) return;
+    const line = name.value.trim() ? `${name.value.trim()}: ${text}` : text;
+    sock.send(line);
+    add(line, "me"); // the server doesn't send our own messages back
+    msg.value = "";
+  });
+
+  connect();
+</script>
+</body>
+</html>
